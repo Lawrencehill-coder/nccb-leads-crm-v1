@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Contact Permission | NCCB Credit</title>
+<link rel="stylesheet" href="affiliate.css">
+<script src="affiliate-config.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">NCCB CREDIT<small>National Credit Counseling Bureau</small></div>
+</div>
+
+<div class="wrap">
+  <div class="card" id="loading"><p>Loading…</p></div>
+
+  <div class="card" id="ask" style="display:none">
+    <h1>Hello <span id="first"></span>, may NCCB contact you?</h1>
+    <p class="lead"><span id="partner"></span> referred you to NCCB because they thought we may be able to help. We have not contacted you, and we will not unless you say yes.</p>
+    <div class="consent-box" id="consentText"></div>
+    <div class="msg err" id="err"></div>
+    <div class="actions">
+      <button class="btn big" type="button" id="yesBtn">Yes, NCCB may contact me</button>
+      <button class="btn big decline" type="button" id="noBtn">No thanks</button>
+    </div>
+  </div>
+
+  <div class="card" id="result" style="display:none">
+    <h1 id="resultTitle"></h1>
+    <p id="resultText"></p>
+  </div>
+
+  <div class="card" id="bad" style="display:none">
+    <h1>This link is not valid</h1>
+    <p id="badText"></p>
+  </div>
+
+  <div class="foot">National Credit Counseling Bureau (NCCB) · <span id="orgPhone"></span></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var token = new URLSearchParams(location.search).get('t') || '';
+  var phone = window.NCCB_AFFILIATE.ORG_PHONE;
+  $('orgPhone').textContent = phone;
+
+  function only(id) { ['loading', 'ask', 'result', 'bad'].forEach(function (x) { $(x).style.display = x === id ? 'block' : 'none'; }); }
+  function result(status, already) {
+    if (status === 'Given') {
+      $('resultTitle').textContent = 'Thank you. Your permission is recorded.';
+      $('resultText').textContent = (already ? 'You had already given permission. ' : '') +
+        'An NCCB counselor will reach out soon at the phone number or email your partner provided. If you need us sooner, call ' + phone + '.';
+    } else {
+      $('resultTitle').textContent = 'Understood. We will not contact you.';
+      $('resultText').textContent = 'Your choice is recorded. If you change your mind later, you can call NCCB at ' + phone + '.';
+    }
+    only('result');
+  }
+
+  if (!token) { $('badText').textContent = 'Please use the button in the email from NCCB, or call us at ' + phone + '.'; only('bad'); return; }
+
+  // Loading this page records nothing. Permission is only recorded when the client clicks a button,
+  // so email security scanners that open links cannot give consent on the client's behalf.
+  nccbAffApi({ action: 'consentInfo', token: token }).then(function (r) {
+    if (!r.ok) { $('badText').textContent = r.error; only('bad'); return; }
+    if (r.status === 'Given' || r.status === 'Given (staff recorded)') { result('Given', true); return; }
+    $('first').textContent = r.firstName;
+    $('partner').textContent = r.affiliateName || 'A partner';
+    $('consentText').textContent = r.consentText;
+    only('ask');
+  });
+
+  function respond(decision) {
+    $('yesBtn').disabled = $('noBtn').disabled = true;
+    nccbAffApi({ action: 'consentRespond', token: token, decision: decision, ua: navigator.userAgent }).then(function (r) {
+      $('yesBtn').disabled = $('noBtn').disabled = false;
+      if (!r.ok) { $('err').textContent = r.error; $('err').classList.add('show'); return; }
+      result(r.status, r.already);
+    });
+  }
+  $('yesBtn').addEventListener('click', function () { respond('yes'); });
+  $('noBtn').addEventListener('click', function () { respond('no'); });
+})();
+</script>
+</body>
+</html>

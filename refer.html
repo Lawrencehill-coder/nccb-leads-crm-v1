@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Refer a Client | NCCB Credit</title>
+<link rel="stylesheet" href="affiliate.css">
+<script src="affiliate-config.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">NCCB CREDIT<small>National Credit Counseling Bureau · Affiliate Referral</small></div>
+  <div class="right"><a href="affiliate-portal.html">Affiliate login</a></div>
+</div>
+
+<div class="wrap">
+  <div class="card" id="formCard">
+    <h1>Refer a client to NCCB</h1>
+    <p class="lead">Share the client's basic contact details. NCCB will email the client first and will only reach out after the client gives permission.</p>
+    <div class="from" id="fromBox" style="display:none"></div>
+    <div class="msg err" id="linkErr"></div>
+
+    <form id="refForm" novalidate>
+      <div class="grid2">
+        <div class="field"><label for="firstName">Client first name</label><input type="text" id="firstName" autocomplete="off" maxlength="60" required></div>
+        <div class="field"><label for="lastName">Client last name</label><input type="text" id="lastName" autocomplete="off" maxlength="60" required></div>
+        <div class="field"><label for="phone">Client phone number</label><input type="tel" id="phone" autocomplete="off" maxlength="20" placeholder="(214) 555-0123" required></div>
+        <div class="field"><label for="email">Client email address</label><input type="email" id="email" autocomplete="off" maxlength="120" placeholder="name@example.com" required></div>
+      </div>
+      <div class="field">
+        <label for="note">Short note (what the client needs help with)</label>
+        <textarea id="note" maxlength="500" placeholder="Example: Behind on two credit cards and wants to talk about a payment plan."></textarea>
+        <div class="hint">Please do not include account numbers, Social Security numbers, credit scores or any other financial details.</div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+      <label class="check" for="attest">
+        <input type="checkbox" id="attest">
+        <span>I confirm the client agreed that I may share their name, phone number and email with NCCB, and that NCCB will email them to ask for permission before contacting them.</span>
+      </label>
+      <div class="msg err" id="formErr"></div>
+      <button class="btn big" type="submit" id="submitBtn">Submit referral</button>
+    </form>
+  </div>
+
+  <div class="card" id="doneCard" style="display:none">
+    <h1>Thank you. The referral was received.</h1>
+    <p>NCCB has emailed <b id="doneName"></b> to ask for permission to contact them. Our team will reach out only after the client accepts.</p>
+    <p>You can follow this referral's progress in your <a href="affiliate-portal.html">affiliate portal</a>.</p>
+    <div class="actions" style="margin-top:18px">
+      <button class="btn" type="button" id="againBtn">Refer another client</button>
+      <a class="btn secondary" href="affiliate-portal.html">Open my portal</a>
+    </div>
+  </div>
+
+  <div class="foot">National Credit Counseling Bureau (NCCB) · Questions: <span id="orgPhone"></span></div>
+</div>
+
+<script>
+(function () {
+  var code = new URLSearchParams(location.search).get('a') || '';
+  var $ = function (id) { return document.getElementById(id); };
+  $('orgPhone').textContent = window.NCCB_AFFILIATE.ORG_PHONE;
+
+  function show(el, text) { el.textContent = text; el.classList.add('show'); }
+  function hide(el) { el.classList.remove('show'); }
+
+  function lockForm(msg) {
+    show($('linkErr'), msg);
+    Array.prototype.forEach.call($('refForm').elements, function (el) { el.disabled = true; });
+  }
+
+  if (!/^[A-Za-z0-9]{6,20}$/.test(code)) {
+    lockForm('This referral link is missing or incomplete. Please use the exact link NCCB gave you, or log in to your affiliate portal to copy it.');
+  } else {
+    nccbAffApi({ action: 'referralInfo', code: code }).then(function (r) {
+      if (!r.ok) { lockForm(r.error); return; }
+      $('fromBox').textContent = 'Referral from ' + r.affiliateName + (r.company ? ', ' + r.company : '');
+      $('fromBox').style.display = 'block';
+    });
+  }
+
+  function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+
+  $('refForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    hide($('formErr'));
+    var d = {
+      action: 'submitReferral', code: code,
+      firstName: $('firstName').value.trim(), lastName: $('lastName').value.trim(),
+      phone: $('phone').value.trim(), email: $('email').value.trim(),
+      note: $('note').value.trim(), attest: $('attest').checked, hp: $('website').value
+    };
+    var p = digits(d.phone); if (p.length === 11 && p[0] === '1') p = p.slice(1);
+    if (!d.firstName || !d.lastName) return show($('formErr'), "Please enter the client's first and last name.");
+    if (p.length !== 10) return show($('formErr'), 'Please enter a 10 digit US phone number.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return show($('formErr'), 'Please enter a valid email address.');
+    if (!d.attest) return show($('formErr'), 'Please confirm the client agreed to be referred.');
+    $('submitBtn').disabled = true; $('submitBtn').textContent = 'Submitting…';
+    nccbAffApi(d).then(function (r) {
+      $('submitBtn').disabled = false; $('submitBtn').textContent = 'Submit referral';
+      if (!r.ok) return show($('formErr'), r.error);
+      $('doneName').textContent = d.firstName + ' ' + d.lastName;
+      $('formCard').style.display = 'none'; $('doneCard').style.display = 'block';
+      window.scrollTo(0, 0);
+    });
+  });
+
+  $('againBtn').addEventListener('click', function () {
+    $('refForm').reset();
+    $('doneCard').style.display = 'none'; $('formCard').style.display = 'block';
+    $('firstName').focus();
+  });
+})();
+</script>
+</body>
+</html>

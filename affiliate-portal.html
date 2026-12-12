@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Affiliate Portal | NCCB Credit</title>
+<link rel="stylesheet" href="affiliate.css">
+<script src="affiliate-config.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">NCCB CREDIT<small>Affiliate Referral Portal</small></div>
+  <div class="right" id="topRight" style="display:none"><span id="who"></span><a href="#" id="logoutLink">Log out</a></div>
+</div>
+
+<!-- LOGIN -->
+<div class="wrap" id="loginView">
+  <div class="card" style="max-width:440px;margin:30px auto">
+    <h1>Affiliate login</h1>
+    <p class="lead">See the progress of the clients you referred to NCCB.</p>
+    <form id="loginForm">
+      <div class="field"><label for="lgEmail">Email</label><input type="email" id="lgEmail" autocomplete="username" required></div>
+      <div class="field"><label for="lgPin">PIN</label><input type="password" id="lgPin" inputmode="numeric" autocomplete="current-password" required></div>
+      <div class="msg err" id="lgErr"></div>
+      <button class="btn" type="submit" id="lgBtn">Log in</button>
+    </form>
+    <p class="hint" style="margin-top:16px">Forgot your PIN or need an account? Call NCCB at <span class="orgPhone"></span>.</p>
+  </div>
+</div>
+
+<!-- PORTAL -->
+<div class="wrap wide" id="portalView" style="display:none">
+  <div class="card">
+    <h1>Welcome, <span id="pName"></span></h1>
+    <p class="lead" id="pCompany"></p>
+    <label for="myLink">Your referral link</label>
+    <div class="linkbox">
+      <input type="text" id="myLink" readonly>
+      <button class="btn secondary" type="button" id="copyBtn">Copy</button>
+      <a class="btn" id="openLink" target="_blank" rel="noopener">Submit a referral</a>
+    </div>
+    <div class="hint">Share this link with clients, or open it yourself to submit a referral. Only refer clients who agreed you may share their contact details.</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="stTotal">0</b><span>Total referred</span></div>
+    <div class="stat"><b id="stWaiting">0</b><span>Waiting on client permission</span></div>
+    <div class="stat"><b id="stActive">0</b><span>In progress with NCCB</span></div>
+    <div class="stat"><b id="stDone">0</b><span>Enrolled or completed</span></div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <h2 style="margin:0">My referrals</h2>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="search" placeholder="Search by client name">
+        <button class="btn secondary" type="button" id="refreshBtn">Refresh</button>
+      </div>
+    </div>
+    <div class="msg err" id="listErr"></div>
+    <div style="overflow-x:auto">
+      <table class="t">
+        <thead><tr><th>Client</th><th>Date referred</th><th>Current stage</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="card">
+    <h2>Change my PIN</h2>
+    <form id="pinForm" class="grid2" style="align-items:end">
+      <div class="field" style="margin:0"><label for="oldPin">Current PIN</label><input type="password" id="oldPin" inputmode="numeric" autocomplete="current-password"></div>
+      <div class="field" style="margin:0"><label for="newPin">New PIN (6 to 8 digits)</label><input type="password" id="newPin" inputmode="numeric" autocomplete="new-password"></div>
+      <div><button class="btn secondary" type="submit">Update PIN</button></div>
+    </form>
+    <div class="msg" id="pinMsg"></div>
+  </div>
+  <div class="foot">Stages are updated by the NCCB team. Client financial details are never shown here. Questions: <span class="orgPhone"></span></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'nccb_aff_token';
+  var token = null, all = [];
+  try { token = sessionStorage.getItem(KEY); } catch (e) {}
+  document.querySelectorAll('.orgPhone').forEach(function (el) { el.textContent = window.NCCB_AFFILIATE.ORG_PHONE; });
+
+  var STAGE_CLASS = {
+    'Referred': 's-referred', 'Permission given': 's-permission', 'Contact made': 's-contact',
+    'Counseling session completed': 's-counsel', 'Enrolled in a program': 's-enrolled',
+    'On track': 's-ontrack', 'Support completed - file closed': 's-closed', 'Client declined the service': 's-declined'
+  };
+  var STAGE_LABEL = {
+    'Referred': 'Referred (waiting on client permission)',
+    'Permission given': 'Permission given',
+    'Support completed - file closed': 'Support completed, file closed'
+  };
+
+  function msg(el, cls, text) { el.className = 'msg show ' + cls; el.textContent = text; }
+  function setToken(t) { token = t; try { t ? sessionStorage.setItem(KEY, t) : sessionStorage.removeItem(KEY); } catch (e) {} }
+  function showLogin() { $('loginView').style.display = 'block'; $('portalView').style.display = 'none'; $('topRight').style.display = 'none'; }
+  function showPortal() { $('loginView').style.display = 'none'; $('portalView').style.display = 'block'; $('topRight').style.display = 'flex'; }
+
+  function badge(stage, est) {
+    var s = document.createElement('span');
+    s.className = 'badge ' + (STAGE_CLASS[stage] || 's-referred');
+    s.textContent = (STAGE_LABEL[stage] || stage) + (stage === 'On track' && est ? ', est. completion ' + est : '');
+    return s;
+  }
+
+  function render() {
+    var q = $('search').value.trim().toLowerCase();
+    var tb = $('rows'); tb.innerHTML = '';
+    var list = all.filter(function (r) { return !q || r.name.toLowerCase().indexOf(q) !== -1; });
+    if (!list.length) {
+      var tr = document.createElement('tr'), td = document.createElement('td');
+      td.colSpan = 3; td.className = 'empty';
+      td.textContent = all.length ? 'No referrals match that search.' : 'No referrals yet. Use your referral link above to send your first client.';
+      tr.appendChild(td); tb.appendChild(tr);
+    }
+    list.forEach(function (r) {
+      var tr = document.createElement('tr');
+      [r.name, r.referredAt].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      var td = document.createElement('td'); td.appendChild(badge(r.stage, r.estCompletion)); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+    var waiting = all.filter(function (r) { return r.stage === 'Referred'; }).length;
+    var done = all.filter(function (r) { return ['Enrolled in a program', 'On track', 'Support completed - file closed'].indexOf(r.stage) !== -1; }).length;
+    var declined = all.filter(function (r) { return r.stage === 'Client declined the service'; }).length;
+    $('stTotal').textContent = all.length;
+    $('stWaiting').textContent = waiting;
+    $('stDone').textContent = done;
+    $('stActive').textContent = all.length - waiting - done - declined;
+  }
+
+  function load() {
+    $('listErr').classList.remove('show');
+    nccbAffApi({ action: 'affReferrals', token: token }).then(function (r) {
+      if (!r.ok) {
+        if (r.expired) { setToken(null); showLogin(); msg($('lgErr'), 'err', r.error); return; }
+        msg($('listErr'), 'err', r.error); return;
+      }
+      $('pName').textContent = r.name; $('who').textContent = r.name;
+      $('pCompany').textContent = r.company || '';
+      $('myLink').value = r.link; $('openLink').href = r.link;
+      if (!$('legend').childNodes.length) (r.stages || []).forEach(function (s) { $('legend').appendChild(badge(s)); });
+      all = r.referrals || [];
+      showPortal(); render();
+    });
+  }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('lgErr').classList.remove('show');
+    $('lgBtn').disabled = true;
+    nccbAffApi({ action: 'affLogin', email: $('lgEmail').value.trim(), pin: $('lgPin').value.trim() }).then(function (r) {
+      $('lgBtn').disabled = false;
+      if (!r.ok) return msg($('lgErr'), 'err', r.error);
+      $('lgPin').value = '';
+      setToken(r.token); load();
+    });
+  });
+
+  $('logoutLink').addEventListener('click', function (e) { e.preventDefault(); setToken(null); all = []; showLogin(); });
+  $('refreshBtn').addEventListener('click', load);
+  $('search').addEventListener('input', render);
+  $('copyBtn').addEventListener('click', function () {
+    var v = $('myLink').value;
+    var done = function () { $('copyBtn').textContent = 'Copied'; setTimeout(function () { $('copyBtn').textContent = 'Copy'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () { $('myLink').select(); document.execCommand('copy'); done(); });
+    else { $('myLink').select(); document.execCommand('copy'); done(); }
+  });
+  $('pinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    nccbAffApi({ action: 'affChangePin', token: token, oldPin: $('oldPin').value, newPin: $('newPin').value }).then(function (r) {
+      if (!r.ok) return msg($('pinMsg'), 'err', r.error);
+      $('oldPin').value = $('newPin').value = '';
+      msg($('pinMsg'), 'ok', 'Your PIN was updated.');
+    });
+  });
+
+  if (token) load(); else showLogin();
+})();
+</script>
+</body>
+</html>

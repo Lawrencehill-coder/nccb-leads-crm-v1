@@ -675,6 +675,60 @@
 #sccMount .trust h2{font-size:18px;margin:8px 0 4px;color:var(--ink)}
 #sccMount .trust h2 span{color:var(--green)}
 #sccMount .trust p{font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+/* ===== Affiliates & Referrals tab (v1.0, 12/12/2026 LH) ===== */
+#leadCrmMount .aff-rule{background:#fff4dc;color:#6b4700;border-radius:6px;padding:11px 14px;font-size:13px;margin-bottom:14px;}
+#leadCrmMount .aff-msg{display:none;border-radius:6px;padding:9px 12px;font-size:13px;margin:10px 0;}
+#leadCrmMount .aff-msg.show{display:block;}
+#leadCrmMount .aff-msg.err{background:#fbe9e9;color:#a3262a;}
+#leadCrmMount .aff-msg.ok{background:#e5f4ec;color:#1e7a46;}
+#leadCrmMount .aff-subtabs{display:flex;gap:6px;margin:6px 0 16px;flex-wrap:wrap;}
+#leadCrmMount .aff-subbtn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:16px;padding:6px 14px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+#leadCrmMount .aff-subbtn.active{background:var(--navy);color:#fff;}
+#leadCrmMount .aff-sub{display:none;}
+#leadCrmMount .aff-sub.active{display:block;}
+#leadCrmMount .aff-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;}
+#leadCrmMount .aff-stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;}
+#leadCrmMount .aff-stat b{display:block;font-size:20px;color:var(--navy);}
+#leadCrmMount .aff-stat span{font-size:11.5px;color:var(--grey);}
+#leadCrmMount .aff-table td{vertical-align:top;}
+#leadCrmMount .aff-table small{color:var(--grey);display:block;font-size:11px;}
+#leadCrmMount .aff-empty{text-align:center;color:var(--grey);padding:20px;}
+#leadCrmMount .aff-pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:bold;white-space:nowrap;}
+#leadCrmMount .aff-given{background:#e5f4ec;color:#1e7a46;}
+#leadCrmMount .aff-pending{background:#fff4dc;color:#8a5a00;}
+#leadCrmMount .aff-declined{background:#fbe9e9;color:#a3262a;}
+#leadCrmMount .aff-expired{background:#eceff3;color:#555;}
+#leadCrmMount .aff-stage{background:#e3ecf8;color:var(--navy);}
+#leadCrmMount .aff-dup{background:#efe8fb;color:#5b3a9b;}
+#leadCrmMount .aff-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+#leadCrmMount .aff-grid label{display:block;font-size:12px;font-weight:bold;margin-bottom:4px;}
+#leadCrmMount .aff-grid input[type=text],#leadCrmMount .aff-grid input[type=date],#leadCrmMount .aff-grid select,
+#leadCrmMount .aff-manual input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;font-family:inherit;font-size:13px;}
+#leadCrmMount .aff-wide{grid-column:1 / -1;}
+#leadCrmMount .aff-checks label{font-weight:normal;}
+#leadCrmMount .aff-inline{display:flex;gap:8px;align-items:center;font-weight:normal !important;margin:4px 0;}
+#leadCrmMount .aff-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+#leadCrmMount .aff-link{font-family:Consolas,Menlo,monospace;font-size:11px;word-break:break-all;}
+#leadCrmMount .aff-mini{font-size:11.5px;padding:5px 9px;}
+#leadCrmMount .aff-how ol,#leadCrmMount .aff-how ul{margin:0 0 6px 18px;padding:0;font-size:13px;line-height:1.6;}
+#leadCrmMount .aff-legend{display:flex;flex-wrap:wrap;gap:6px;}
+#leadCrmMount .aff-modal{display:none;position:fixed;inset:0;background:rgba(15,30,50,.45);z-index:9000;align-items:flex-start;justify-content:center;padding:50px 14px;overflow-y:auto;}
+#leadCrmMount .aff-modal.open{display:flex;}
+#leadCrmMount .aff-modal-box{background:#fff;border-radius:10px;max-width:620px;width:100%;padding:22px 24px;position:relative;}
+#leadCrmMount .aff-modal-box .detail-close{position:absolute;top:12px;right:14px;}
+#leadCrmMount .aff-table td b{font-weight:bold;}
+#leadCrmMount .aff-modal-box h3{margin:0 0 10px;color:var(--navy);}
+#leadCrmMount .aff-modal-info{font-size:12.5px;background:var(--alt);border-radius:6px;padding:10px 12px;margin-bottom:14px;line-height:1.6;}
+#leadCrmMount .aff-manual{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;font-size:12.5px;}
+#leadCrmMount .aff-manual label{display:block;margin-bottom:5px;font-weight:bold;}
+#leadCrmMount .aff-manual .btn{margin-top:8px;}
+#leadCrmMount .aff-notes{white-space:pre-wrap;font-size:12px;color:var(--grey);margin-top:12px;}
+#leadCrmMount .aff-dnc{display:inline-block;margin-left:6px;background:#a3262a;color:#fff;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:bold;}
+#leadCrmMount .aff-ok-tag{display:inline-block;margin-left:6px;background:#1e7a46;color:#fff;border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:bold;}
+#leadCrmMount .aff-detail-banner{border-radius:6px;padding:10px 12px;margin:0 0 12px;font-size:13px;font-weight:bold;}
+#leadCrmMount .aff-detail-banner.dnc{background:#fbe9e9;color:#a3262a;}
+#leadCrmMount .aff-detail-banner.ok{background:#e5f4ec;color:#1e7a46;}
+@media (max-width:760px){#leadCrmMount .aff-stats{grid-template-columns:1fr 1fr;}#leadCrmMount .aff-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -928,6 +982,7 @@
   <button class="tabbtn" data-crm-tab="tactics">Daily Training &amp; Cadence</button>
   <button class="tabbtn" data-crm-tab="compliance">Compliance References</button>
   <button class="tabbtn" data-crm-tab="kpi">KPI Dashboard</button>
+  <button class="tabbtn" data-crm-tab="affiliates">Affiliates &amp; Referrals</button>
   <button class="tabbtn" id="superAdminTabBtn" style="display:none;" data-crm-tab="superadmin">Super Admin Only</button>
   <div class="whoami" id="whoamiText"></div>
   <a class="logout-link" id="crmLogoutButton">Log Out</a>
@@ -2122,6 +2177,128 @@
     </div>
   </div>
 
+
+  <!-- AFFILIATES & REFERRALS (v1.0, 12/12/2026 LH) -->
+  <div id="affiliates" class="panel">
+    <h1>Affiliates &amp; Referrals</h1>
+    <div class="version-tag">v1.0, 12:00:00 PM CST, December 12, 2026 LH</div>
+    <div class="subtitle">Affiliate referral pipeline, client contact permission, and affiliate accounts</div>
+
+    <div class="aff-rule"><b>Contact rule:</b> do not call, text or email a referred client until the Permission column shows
+    <span class="aff-pill aff-given">Given</span> with a date and time. Affiliates see only the client's name, date referred and the stage you set here.</div>
+    <div id="affConnMsg" class="aff-msg"></div>
+
+    <div class="aff-subtabs">
+      <button class="aff-subbtn active" data-aff-sub="affPipeline">Referral Pipeline</button>
+      <button class="aff-subbtn" data-aff-sub="affAccounts" id="affAccountsBtn" style="display:none;">Affiliate Accounts (Managers)</button>
+      <button class="aff-subbtn" data-aff-sub="affHow">How It Works</button>
+    </div>
+
+    <!-- PIPELINE -->
+    <div id="affPipeline" class="aff-sub active">
+      <div class="aff-stats" id="affStats"></div>
+      <div class="search-row">
+        <input type="text" id="affSearch" placeholder="Search client, affiliate, Lead ID or referral ID">
+        <select id="affFilterPerm"><option value="">All permission statuses</option><option>Pending</option><option>Given</option><option>Declined</option><option>Expired</option></select>
+        <select id="affFilterStage"><option value="">All stages</option></select>
+        <select id="affFilterAff"><option value="">All affiliates</option></select>
+        <button class="btn secondary" type="button" id="affRefreshBtn">Refresh</button>
+      </div>
+      <div class="table-scroll">
+        <table class="kpi-table aff-table">
+          <thead><tr><th>Referred</th><th>Client</th><th>Contact</th><th>Affiliate</th><th>Lead ID</th><th>Permission</th><th>Stage</th><th></th></tr></thead>
+          <tbody id="affRows"><tr><td colspan="8" class="aff-empty">Open this tab after logging in to load referrals.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ACCOUNTS (managers) -->
+    <div id="affAccounts" class="aff-sub">
+      <div class="admin-section">
+        <h3 id="affFormTitle">Add an affiliate</h3>
+        <div class="aff-grid">
+          <div><label>Name</label><input type="text" id="affName" maxlength="80"></div>
+          <div><label>Company</label><input type="text" id="affCompany" maxlength="100"></div>
+          <div><label>Email (their login)</label><input type="text" id="affEmail" maxlength="120"></div>
+          <div><label>Phone</label><input type="text" id="affPhone" maxlength="30"></div>
+          <div class="aff-wide"><label>Internal notes (never shown to the affiliate)</label><input type="text" id="affNotes" maxlength="500"></div>
+          <div class="aff-wide aff-checks">
+            <label class="aff-inline"><input type="checkbox" id="affSendWelcome" checked> Email the affiliate their link, portal address and PIN</label>
+            <label class="aff-inline" id="affActiveWrap" style="display:none;"><input type="checkbox" id="affActive" checked> Active (unchecking turns off their link and login)</label>
+          </div>
+        </div>
+        <input type="hidden" id="affEditId">
+        <div class="aff-actions">
+          <button class="btn" type="button" id="affSaveBtn">Create affiliate</button>
+          <button class="btn secondary" type="button" id="affCancelEdit" style="display:none;">Cancel edit</button>
+        </div>
+        <div id="affFormMsg" class="aff-msg"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Affiliates</h3>
+        <div class="kpi-note">Affiliate portal: <a id="affPortalUrl" target="_blank" rel="noopener"></a></div>
+        <div class="table-scroll">
+          <table class="kpi-table aff-table">
+            <thead><tr><th>Affiliate</th><th>Email / Phone</th><th>Status</th><th>Referrals</th><th>Permission given</th><th>Enrolled+</th><th>Referral link</th><th></th></tr></thead>
+            <tbody id="affAccRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div id="affHow" class="aff-sub">
+      <div class="admin-section aff-how">
+        <h3>Referral flow</h3>
+        <ol>
+          <li>A manager creates the affiliate under Affiliate Accounts. The system makes a private referral link and a 6 digit PIN, and can email both to the affiliate.</li>
+          <li>The affiliate submits the client's first and last name, phone, email and a short note. No credit scores, account numbers or other financial information are collected. Notes that look like account numbers, SSNs or scores are rejected.</li>
+          <li>On submission, at the same time: the lead is created in the CRM (Lead Source: Referral, tagged to the affiliate here), NCCB gets a notification email, and the client gets a permission email from NCCB.</li>
+          <li>The client opens the email and clicks <b>Yes</b> or <b>No thanks</b> on NCCB's confirmation page. A button click on the page is required, so email security scanners that open links cannot give consent by accident. The answer is stamped with date and time (Dallas time) and the consent wording version.</li>
+          <li>If the client does not respond, reminders go out on day 3 and day 7. On day 14 the request expires and the team is notified. A manager can resend at any time.</li>
+          <li>Once permission is given, work the lead and update the stage here. The affiliate sees the change in their portal automatically.</li>
+        </ol>
+        <h3>Stages the affiliate sees</h3>
+        <div id="affStageLegend" class="aff-legend"></div>
+        <h3 style="margin-top:16px;">Guardrails built in</h3>
+        <ul>
+          <li>Stages past Referred cannot be set until permission is recorded (Client declined is always allowed).</li>
+          <li>On track requires an estimated completion date, which the affiliate sees.</li>
+          <li>If a client calls in directly, a manager can record verbal permission with a short description of how it was given.</li>
+          <li>Leads (Live) shows a red <b>DO NOT CONTACT</b> tag on referred leads still waiting on permission.</li>
+          <li>Duplicate referrals of an existing CRM lead are linked to that lead and flagged instead of creating a second lead.</li>
+          <li>Every action is written to the Affiliate Audit Log tab of the CRM sheet.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- stage editor modal -->
+    <div id="affModal" class="aff-modal">
+      <div class="aff-modal-box">
+        <button class="detail-close" type="button" id="affModalClose">&times;</button>
+        <h3 id="affModalTitle">Referral</h3>
+        <div id="affModalInfo" class="aff-modal-info"></div>
+        <div class="aff-grid">
+          <div><label>Stage</label><select id="affStageSel"></select></div>
+          <div id="affEstWrap"><label>Est. completion date (On track)</label><input type="date" id="affEst"></div>
+          <div class="aff-wide"><label>Team note (internal, optional)</label><input type="text" id="affStageNote" maxlength="500"></div>
+        </div>
+        <div class="aff-actions">
+          <button class="btn" type="button" id="affStageSave">Save stage</button>
+          <button class="btn secondary" type="button" id="affResend">Resend permission email</button>
+        </div>
+        <div id="affManualWrap" class="aff-manual" style="display:none;">
+          <label>Client gave permission another way? (managers) Describe how and when:</label>
+          <input type="text" id="affManualText" maxlength="300" placeholder="Client called in 12/12 at 10:15 AM and asked us to call back">
+          <button class="btn secondary" type="button" id="affManualBtn">Record permission</button>
+        </div>
+        <div id="affModalMsg" class="aff-msg"></div>
+        <div id="affModalNotes" class="aff-notes"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- SUPER ADMIN ONLY -->
   <div id="superadmin" class="panel">
     <h1>Super Admin Only</h1>
@@ -2195,6 +2372,7 @@
 
 <div id="rateModal" class="modal"><div class="modal-box"><h2>Commission Policy</h2><p class="muted">Update rates when company policy changes. New calculations use the saved rates.</p><div class="form-grid g2"><div class="field"><label>Credit Counseling</label><input id="rateCC" type="number"></div><div class="field"><label>Credit Restoration</label><input id="rateCR" type="number"></div><div class="field"><label>Debt Management</label><input id="rateDM" type="number"></div><div class="field"><label>Debt Settlement</label><input id="rateDS" type="number"></div></div><div class="mt"><button class="btn" onclick="saveRates()">Save Policy</button> <button class="btn secondary" onclick="closeRates()">Cancel</button></div></div></div>
 
+<script src="affiliate-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer></script>
 <script>
@@ -2625,6 +2803,7 @@ function showTab(id, btn){
   window.scrollTo(0,0);
   if (id === 'kpi') initKpiTab();
   if (id === 'superadmin') initSuperAdminTab();
+  if (id === 'affiliates') initAffiliatesTab();
 }
 function showTabByName(id){
   var btns = document.querySelectorAll('.tabbtn');
@@ -3084,6 +3263,7 @@ function doLogin(){
     if (resp.ok){
       currentRepName = resp.name;
       isSuperAdminUser = !!resp.isSuperAdmin;
+      try { affOnCrmLogin(name, pin); } catch (e) { console.error('[affiliates]', e); }
       document.getElementById('loginOverlay').style.display = 'none';
       document.getElementById('appShell').classList.add('unlocked');
       document.getElementById('whoamiText').textContent = 'Logged in as ' + resp.name;
@@ -3897,6 +4077,304 @@ Object.assign(window, {
   doAdminSearch: doAdminSearch, saveAdminAssign: saveAdminAssign
 });
 /* ===== end HOTFIX v1 ===== */
+
+/* ===== Affiliates & Referrals tab (v1.0, 12/12/2026 LH) =====
+   Talks to the separate "NCCB Affiliate Portal" Apps Script (URL in affiliate-config.js).
+   Staff sign in to it automatically with the same CRM name and PIN used to log in here. */
+var AFF = { token: null, isAdmin: false, stages: [], refs: [], affs: [], leadMap: {}, loaded: false, current: null };
+var AFF_STAGE_CLASS = { 'Client declined the service': 'aff-declined', 'Support completed - file closed': 'aff-given' };
+
+function affEl(id){ return document.getElementById(id); }
+function affMsg(id, cls, text){ var el = affEl(id); if (!el) return; el.className = 'aff-msg' + (text ? ' show ' + cls : ''); el.textContent = text || ''; }
+function affApi(payload){
+  if (typeof window.nccbAffApi !== 'function') return Promise.resolve({ ok: false, error: 'Affiliate service file did not load.' });
+  if (AFF.token) payload.token = AFF.token;
+  return window.nccbAffApi(payload).then(function(r){
+    if (!r.ok && r.expired) affMsg('affConnMsg', 'err', 'Affiliate session ended. Log out of the CRM and log back in to reconnect.');
+    return r;
+  });
+}
+
+function affOnCrmLogin(name, pin){
+  if (!window.NCCB_AFFILIATE || !window.NCCB_AFFILIATE.AFFILIATE_API_URL) return;
+  window.nccbAffApi({ action: 'staffLogin', name: name, pin: pin }).then(function(r){
+    if (!r.ok){ affMsg('affConnMsg', 'err', 'Affiliate service: ' + r.error); return; }
+    AFF.token = r.token; AFF.isAdmin = !!r.isAdmin; AFF.stages = r.stages || [];
+    affEl('affAccountsBtn').style.display = AFF.isAdmin ? '' : 'none';
+    affLoadLeadMap();
+  });
+}
+
+function initAffiliatesTab(){
+  if (!window.NCCB_AFFILIATE || !window.NCCB_AFFILIATE.AFFILIATE_API_URL){
+    affMsg('affConnMsg', 'err', 'The affiliate service is not connected yet. Add the Apps Script web app URL to affiliate-config.js.');
+    return;
+  }
+  if (!AFF.token){ affMsg('affConnMsg', 'err', 'Connecting to the affiliate service… If this stays, log out and back in.'); setTimeout(function(){ if (AFF.token){ affMsg('affConnMsg'); initAffiliatesTab(); } }, 2500); return; }
+  affMsg('affConnMsg');
+  if (!AFF.loaded){ AFF.loaded = true; affBuildStageControls(); }
+  affLoadReferrals();
+  if (AFF.isAdmin) affLoadAccounts();
+}
+
+function affBuildStageControls(){
+  var fs = affEl('affFilterStage'), ss = affEl('affStageSel'), lg = affEl('affStageLegend');
+  AFF.stages.forEach(function(s){
+    fs.appendChild(new Option(s, s)); ss.appendChild(new Option(s, s));
+    var p = document.createElement('span'); p.className = 'aff-pill ' + (AFF_STAGE_CLASS[s] || 'aff-stage'); p.textContent = s; lg.appendChild(p);
+  });
+}
+
+function affWhen(s){ var m = String(s || '').match(/^(\d{2}:\d{2}:\d{2} [AP]M \w+), (.+)$/); return m ? '<b>' + esc_(m[2]) + '</b><small>' + esc_(m[1]) + '</small>' : esc_(s); }
+function affPermClass(p){ p = String(p || ''); if (p.indexOf('Given') === 0) return 'aff-given'; if (p === 'Declined') return 'aff-declined'; if (p === 'Expired') return 'aff-expired'; return 'aff-pending'; }
+
+function affLoadReferrals(){
+  affEl('affRows').innerHTML = '<tr><td colspan="8" class="aff-empty">Loading referrals…</td></tr>';
+  affApi({ action: 'staffReferrals' }).then(function(r){
+    if (!r.ok){ affEl('affRows').innerHTML = '<tr><td colspan="8" class="aff-empty">' + esc_(r.error) + '</td></tr>'; return; }
+    AFF.refs = r.referrals || [];
+    var sel = affEl('affFilterAff'), keep = sel.value, names = {};
+    AFF.refs.forEach(function(x){ names[x.affiliateName] = 1; });
+    sel.innerHTML = '<option value="">All affiliates</option>';
+    Object.keys(names).sort().forEach(function(n){ sel.appendChild(new Option(n, n)); });
+    sel.value = keep;
+    affRenderReferrals();
+  });
+}
+
+function affRenderReferrals(){
+  var q = affEl('affSearch').value.trim().toLowerCase();
+  var fp = affEl('affFilterPerm').value, fs = affEl('affFilterStage').value, fa = affEl('affFilterAff').value;
+  var list = AFF.refs.filter(function(x){
+    if (fp && String(x.permissionStatus).indexOf(fp) !== 0) return false;
+    if (fs && x.stage !== fs) return false;
+    if (fa && x.affiliateName !== fa) return false;
+    if (q && (x.firstName + ' ' + x.lastName + ' ' + x.affiliateName + ' ' + x.leadId + ' ' + x.referralId + ' ' + x.email + ' ' + x.phone).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  var all = AFF.refs;
+  var cnt = function(fn){ return all.filter(fn).length; };
+  affEl('affStats').innerHTML = [
+    [all.length, 'Total referrals'],
+    [cnt(function(x){ return x.permissionStatus === 'Pending'; }), 'Waiting on permission'],
+    [cnt(function(x){ return String(x.permissionStatus).indexOf('Given') === 0; }), 'Permission given'],
+    [cnt(function(x){ return ['Enrolled in a program','On track','Support completed - file closed'].indexOf(x.stage) !== -1; }), 'Enrolled or completed'],
+    [cnt(function(x){ return x.permissionStatus === 'Declined' || x.stage === 'Client declined the service'; }), 'Declined']
+  ].map(function(s){ return '<div class="aff-stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('');
+
+  var tb = affEl('affRows');
+  if (!list.length){ tb.innerHTML = '<tr><td colspan="8" class="aff-empty">' + (all.length ? 'No referrals match these filters.' : 'No referrals yet.') + '</td></tr>'; return; }
+  tb.innerHTML = list.map(function(x){
+    var given = String(x.permissionStatus).indexOf('Given') === 0;
+    return '<tr>' +
+      '<td>' + affWhen(x.referredAt) + '</td>' +
+      '<td><b>' + esc_(x.firstName + ' ' + x.lastName) + '</b>' + (x.note ? '<small>' + esc_(x.note) + '</small>' : '') + '</td>' +
+      '<td>' + (given ? esc_(x.phone) + '<small>' + esc_(x.email) + '</small>' : '<span class="aff-pill aff-pending">Hidden until permission</span>') + '</td>' +
+      '<td>' + esc_(x.affiliateName) + '</td>' +
+      '<td>' + esc_(x.leadId) + (x.duplicateOf ? '<br><span class="aff-pill aff-dup">Existing lead</span>' : '') + '</td>' +
+      '<td><span class="aff-pill ' + affPermClass(x.permissionStatus) + '">' + esc_(x.permissionStatus) + '</span>' +
+        (x.permissionAt ? '<small>' + esc_(x.permissionAt) + '</small>' : (x.permissionStatus === 'Pending' ? '<small>Reminders sent: ' + esc_(x.remindersSent || 0) + '</small>' : '')) + '</td>' +
+      '<td><span class="aff-pill ' + (AFF_STAGE_CLASS[x.stage] || 'aff-stage') + '">' + esc_(x.stage) + '</span>' +
+        (x.stage === 'On track' && x.estCompletion ? '<small>Est. ' + esc_(x.estCompletion) + '</small>' : '') +
+        '<small>' + esc_(x.stageUpdatedBy) + '</small></td>' +
+      '<td><button class="btn secondary aff-mini" type="button" data-aff-open="' + esc_(x.referralId) + '">Update</button></td>' +
+    '</tr>';
+  }).join('');
+}
+
+function affOpenModal(refId){
+  var x = AFF.refs.filter(function(r){ return r.referralId === refId; })[0];
+  if (!x) return;
+  AFF.current = x;
+  var given = String(x.permissionStatus).indexOf('Given') === 0;
+  affEl('affModalTitle').textContent = x.firstName + ' ' + x.lastName;
+  affEl('affModalInfo').innerHTML =
+    'Referral ' + esc_(x.referralId) + ' &middot; Lead ' + esc_(x.leadId) + ' &middot; from <b>' + esc_(x.affiliateName) + '</b><br>' +
+    'Referred: ' + esc_(x.referredAt) + '<br>' +
+    'Permission: <span class="aff-pill ' + affPermClass(x.permissionStatus) + '">' + esc_(x.permissionStatus) + '</span> ' + esc_(x.permissionAt || '') +
+    (x.permissionMethod ? '<br>Method: ' + esc_(x.permissionMethod) : '') +
+    (x.emailSentAt ? '<br>Permission email sent: ' + esc_(x.emailSentAt) : '') +
+    (given ? '<br>Contact: ' + esc_(x.phone) + ' &middot; ' + esc_(x.email) : '<br><b style="color:#a3262a">Do not contact until permission is given.</b>');
+  affEl('affStageSel').value = x.stage;
+  affEl('affEst').value = affToIsoDate(x.estCompletion);
+  affEl('affStageNote').value = '';
+  affEl('affResend').style.display = (!given && x.permissionStatus !== 'Declined') ? '' : 'none';
+  affEl('affManualWrap').style.display = (AFF.isAdmin && !given) ? '' : 'none';
+  affEl('affManualText').value = '';
+  affEl('affModalNotes').textContent = x.teamNotes ? 'Team notes:\n' + x.teamNotes : '';
+  affToggleEst();
+  affMsg('affModalMsg');
+  affEl('affModal').classList.add('open');
+}
+function affToIsoDate(s){ if (!s) return ''; var d = new Date(s); if (isNaN(d)) return ''; return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function affFromIsoDate(s){ if (!s) return ''; var p = s.split('-'); var m = ['January','February','March','April','May','June','July','August','September','October','November','December']; return m[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0]; }
+function affToggleEst(){ affEl('affEstWrap').style.opacity = affEl('affStageSel').value === 'On track' ? '1' : '.45'; }
+
+function affSaveStage(){
+  var x = AFF.current; if (!x) return;
+  var stage = affEl('affStageSel').value;
+  var payload = { action: 'staffUpdateStage', referralId: x.referralId, stage: stage, note: affEl('affStageNote').value.trim() };
+  if (stage === 'On track') payload.estCompletion = affFromIsoDate(affEl('affEst').value);
+  affEl('affStageSave').disabled = true;
+  affApi(payload).then(function(r){
+    affEl('affStageSave').disabled = false;
+    if (!r.ok) return affMsg('affModalMsg', 'err', r.error);
+    affMsg('affModalMsg', 'ok', 'Saved. The affiliate will see "' + stage + '".');
+    affLoadReferrals(); affLoadLeadMap();
+    setTimeout(function(){ affEl('affModal').classList.remove('open'); }, 900);
+  });
+}
+
+function affResend(){
+  var x = AFF.current; if (!x) return;
+  affApi({ action: 'staffResendPermission', referralId: x.referralId }).then(function(r){
+    affMsg('affModalMsg', r.ok ? 'ok' : 'err', r.ok ? 'Permission email sent again to ' + x.email + '.' : r.error);
+    if (r.ok) affLoadReferrals();
+  });
+}
+
+function affRecordManual(){
+  var x = AFF.current; if (!x) return;
+  affApi({ action: 'staffRecordPermission', referralId: x.referralId, method: affEl('affManualText').value.trim() }).then(function(r){
+    if (!r.ok) return affMsg('affModalMsg', 'err', r.error);
+    affMsg('affModalMsg', 'ok', 'Permission recorded.');
+    affLoadReferrals(); affLoadLeadMap();
+    setTimeout(function(){ affEl('affModal').classList.remove('open'); }, 900);
+  });
+}
+
+/* ---- accounts (managers) ---- */
+function affLoadAccounts(){
+  affApi({ action: 'staffAffiliates' }).then(function(r){
+    if (!r.ok){ affEl('affAccRows').innerHTML = '<tr><td colspan="8" class="aff-empty">' + esc_(r.error) + '</td></tr>'; return; }
+    AFF.affs = r.affiliates || [];
+    var pu = affEl('affPortalUrl'); pu.href = r.portalUrl; pu.textContent = r.portalUrl;
+    affEl('affAccRows').innerHTML = AFF.affs.length ? AFF.affs.map(function(a){
+      return '<tr><td><b>' + esc_(a.name) + '</b><small>' + esc_(a.company || '') + '</small><small>' + esc_(a.id) + '</small></td>' +
+        '<td>' + esc_(a.email) + '<small>' + esc_(a.phone || '') + '</small></td>' +
+        '<td><span class="aff-pill ' + (a.active ? 'aff-given' : 'aff-expired') + '">' + (a.active ? 'Active' : 'Inactive') + '</span>' + (a.lastLogin ? '<small>Last login ' + esc_(a.lastLogin) + '</small>' : '<small>Never logged in</small>') + '</td>' +
+        '<td>' + a.total + '</td><td>' + a.permitted + '</td><td>' + a.enrolled + '</td>' +
+        '<td><span class="aff-link">' + esc_(a.link) + '</span><br><button class="btn secondary aff-mini" type="button" data-aff-copy="' + esc_(a.link) + '">Copy link</button></td>' +
+        '<td><button class="btn secondary aff-mini" type="button" data-aff-edit="' + esc_(a.id) + '">Edit</button> ' +
+        '<button class="btn secondary aff-mini" type="button" data-aff-pin="' + esc_(a.id) + '">Reset PIN</button></td></tr>';
+    }).join('') : '<tr><td colspan="8" class="aff-empty">No affiliates yet. Add the first one above.</td></tr>';
+  });
+}
+
+function affResetForm(){
+  ['affEditId','affName','affCompany','affEmail','affPhone','affNotes'].forEach(function(id){ affEl(id).value = ''; });
+  affEl('affSendWelcome').checked = true; affEl('affActive').checked = true;
+  affEl('affActiveWrap').style.display = 'none'; affEl('affSendWelcome').parentNode.style.display = '';
+  affEl('affFormTitle').textContent = 'Add an affiliate'; affEl('affSaveBtn').textContent = 'Create affiliate';
+  affEl('affCancelEdit').style.display = 'none';
+}
+
+function affEditAccount(id){
+  var a = AFF.affs.filter(function(x){ return x.id === id; })[0]; if (!a) return;
+  affEl('affEditId').value = a.id; affEl('affName').value = a.name; affEl('affCompany').value = a.company || '';
+  affEl('affEmail').value = a.email; affEl('affPhone').value = a.phone || ''; affEl('affNotes').value = a.notes || '';
+  affEl('affActive').checked = !!a.active; affEl('affActiveWrap').style.display = '';
+  affEl('affSendWelcome').parentNode.style.display = 'none';
+  affEl('affFormTitle').textContent = 'Edit affiliate: ' + a.name; affEl('affSaveBtn').textContent = 'Save changes';
+  affEl('affCancelEdit').style.display = '';
+  affMsg('affFormMsg');
+  affEl('affName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function affSaveAccount(){
+  var a = { id: affEl('affEditId').value, name: affEl('affName').value.trim(), company: affEl('affCompany').value.trim(),
+    email: affEl('affEmail').value.trim(), phone: affEl('affPhone').value.trim(), notes: affEl('affNotes').value.trim(),
+    active: affEl('affActive').checked, sendWelcome: affEl('affSendWelcome').checked };
+  affEl('affSaveBtn').disabled = true;
+  affApi({ action: 'staffSaveAffiliate', affiliate: a }).then(function(r){
+    affEl('affSaveBtn').disabled = false;
+    if (!r.ok) return affMsg('affFormMsg', 'err', r.error);
+    if (a.id) affMsg('affFormMsg', 'ok', 'Affiliate updated.');
+    else affMsg('affFormMsg', 'ok', 'Affiliate created. PIN: ' + r.pin + ' (shown once). Link: ' + r.link + (r.welcomeSent ? '. Welcome email sent.' : '. No email was sent; share the link and PIN with them directly.'));
+    affResetForm(); affLoadAccounts();
+  });
+}
+
+function affResetPin(id){
+  var a = AFF.affs.filter(function(x){ return x.id === id; })[0]; if (!a) return;
+  var emailIt = window.confirm('Reset the PIN for ' + a.name + '?\n\nOK = reset and email the new PIN to ' + a.email + '\nCancel = do nothing');
+  if (!emailIt) return;
+  affApi({ action: 'staffResetAffiliatePin', id: id, email: true }).then(function(r){
+    affMsg('affFormMsg', r.ok ? 'ok' : 'err', r.ok ? ('New PIN for ' + a.name + ': ' + r.pin + (r.emailed ? ' (emailed to them)' : ' (email failed, share it directly)')) : r.error);
+  });
+}
+
+/* ---- permission guard on Leads (Live) and the lead popup ---- */
+function affLoadLeadMap(){
+  affApi({ action: 'staffPendingLeadIds' }).then(function(r){
+    if (!r.ok) return;
+    AFF.leadMap = r.leads || {};
+    affTagLeadRows();
+  });
+}
+function affTagLeadRows(){
+  var rows = document.querySelectorAll('#leadsTbody tr');
+  Array.prototype.forEach.call(rows, function(tr){
+    var idTd = tr.children[1], nameTd = tr.children[2];
+    if (!idTd || !nameTd) return;
+    var info = AFF.leadMap[idTd.textContent.trim()];
+    var old = nameTd.querySelector('.aff-dnc, .aff-ok-tag'); if (old) old.remove();
+    if (!info) return;
+    var tag = document.createElement('span');
+    if (info.status === 'given'){ tag.className = 'aff-ok-tag'; tag.textContent = 'REFERRAL: OK TO CONTACT'; }
+    else { tag.className = 'aff-dnc'; tag.textContent = info.status === 'declined' ? 'REFERRAL: DECLINED, DO NOT CONTACT' : 'REFERRAL: DO NOT CONTACT, AWAITING PERMISSION'; }
+    nameTd.appendChild(tag);
+  });
+}
+var __affOrigRenderLeadsTable = renderLeadsTable;
+renderLeadsTable = function(data){ __affOrigRenderLeadsTable(data); affTagLeadRows(); };
+var __affOrigRenderDetailPanel = renderDetailPanel;
+renderDetailPanel = function(lead, notes, reps){
+  __affOrigRenderDetailPanel(lead, notes, reps);
+  var info = lead && AFF.leadMap[lead.leadId];
+  if (!info) return;
+  var panel = affEl('detailPanel'), header = panel.querySelector('.detail-sub') || panel.firstChild;
+  var b = document.createElement('div');
+  b.className = 'aff-detail-banner ' + (info.status === 'given' ? 'ok' : 'dnc');
+  b.textContent = info.status === 'given'
+    ? 'Affiliate referral from ' + info.affiliate + '. Client permission is recorded: OK to contact. Update the referral stage in the Affiliates tab.'
+    : (info.status === 'declined'
+      ? 'Affiliate referral from ' + info.affiliate + '. The client DECLINED contact. Do not call, text or email.'
+      : 'Affiliate referral from ' + info.affiliate + '. DO NOT CONTACT: the client has not given permission yet.');
+  if (header && header.parentNode) header.parentNode.insertBefore(b, header.nextSibling);
+};
+
+/* ---- wiring ---- */
+(function affWire(){
+  var root = document.getElementById('affiliates');
+  if (!root) return;
+  root.querySelectorAll('[data-aff-sub]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      root.querySelectorAll('.aff-sub').forEach(function(p){ p.classList.remove('active'); });
+      root.querySelectorAll('.aff-subbtn').forEach(function(b){ b.classList.remove('active'); });
+      affEl(btn.getAttribute('data-aff-sub')).classList.add('active'); btn.classList.add('active');
+    });
+  });
+  ['affSearch'].forEach(function(id){ affEl(id).addEventListener('input', affRenderReferrals); });
+  ['affFilterPerm','affFilterStage','affFilterAff'].forEach(function(id){ affEl(id).addEventListener('change', affRenderReferrals); });
+  affEl('affRefreshBtn').addEventListener('click', affLoadReferrals);
+  affEl('affRows').addEventListener('click', function(e){ var b = e.target.closest('[data-aff-open]'); if (b) affOpenModal(b.getAttribute('data-aff-open')); });
+  affEl('affModalClose').addEventListener('click', function(){ affEl('affModal').classList.remove('open'); });
+  affEl('affModal').addEventListener('click', function(e){ if (e.target === affEl('affModal')) affEl('affModal').classList.remove('open'); });
+  affEl('affStageSel').addEventListener('change', affToggleEst);
+  affEl('affStageSave').addEventListener('click', affSaveStage);
+  affEl('affResend').addEventListener('click', affResend);
+  affEl('affManualBtn').addEventListener('click', affRecordManual);
+  affEl('affSaveBtn').addEventListener('click', affSaveAccount);
+  affEl('affCancelEdit').addEventListener('click', function(){ affResetForm(); affMsg('affFormMsg'); });
+  affEl('affAccRows').addEventListener('click', function(e){
+    var c = e.target.closest('[data-aff-copy]'), ed = e.target.closest('[data-aff-edit]'), p = e.target.closest('[data-aff-pin]');
+    if (c){ var v = c.getAttribute('data-aff-copy'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ c.textContent = 'Copied'; setTimeout(function(){ c.textContent = 'Copy link'; }, 1500); }, function(){ window.prompt('Copy this link:', v); }); }
+    if (ed) affEditAccount(ed.getAttribute('data-aff-edit'));
+    if (p) affResetPin(p.getAttribute('data-aff-pin'));
+  });
+})();
+/* ===== end Affiliates & Referrals tab ===== */
 
 })();
 
