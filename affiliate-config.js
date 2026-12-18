@@ -1,7 +1,7 @@
 // NCCB Affiliate Referral Portal: public settings only. No PINs, keys or client data belong here.
 // AFFILIATE_API_URL is the /exec URL of the "NCCB Affiliate Portal" Apps Script web app.
 window.NCCB_AFFILIATE = {
-  AFFILIATE_API_URL: '',
+  AFFILIATE_API_URL: 'https://script.google.com/macros/s/AKfycbxr_ONBx5BPypPnQtu7ZLgvqxjXdOUwv7_YtCSIv7Kt0d-5e7C2Vr7K3jkfQKD4ijhSrw/exec',
   ORG_PHONE: '(214) 710-1234'
 };
 
